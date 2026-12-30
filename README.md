@@ -1,8 +1,8 @@
 # Guild Cards
 
-A fantasy card game for the browser: build a guild, earn Gold and Fame, and be the first to reach 100 Fame. You play one of five decks against a computer opponent.
+A fantasy card game for the browser: build a guild, earn Gold and Fame, and be the first to reach 100 Fame. You play one of four decks against a computer opponent.
 
-This is a demo of a larger card game I worked on and whose team I managed. It holds about a third of the full game: 138 cards (106 members and 32 spells) in five playable decks.
+This is a demo of a larger card game I worked on and whose team I managed. It holds about a third of the full game: 138 cards (106 members and 32 spells) in four playable decks.
 
 ## About the code
 
@@ -27,7 +27,9 @@ Open `index.html` in a browser. It also works from any static host, such as GitH
 - **Debt:** if you end your turn with negative Gold, you gain no Fame that turn.
 - **The streets** are the discard pile. The **Streets** button shows both players' streets.
 
-Click any card to see it up close. Keywords in its text, like *Steal*, *Draw Action* or *Negate*, are explained next to it.
+Cards you can play glow blue. Click any card to see it up close, then press **Play card**. If it needs a target, the valid ones glow green: click one, then press **Select card**. **Cancel** or Escape takes the card back.
+
+Keywords in a card's text, like *Steal*, *Draw Action* or *Negate*, are explained next to it. Hover the icons on the card, or the numbers above each guild, to see what they mean. The **Info** button sums up the rules.
 
 ## How it works
 
@@ -56,13 +58,12 @@ Each card is a plain object with its stats and the events it reacts to:
 },
 ```
 
-When something happens (a card is played or drawn, a turn ends, a guild upgrades), the engine tells every card on both boards. Each card gets its owner as the player, so effects like "Opponent Draws" or "Ally Enters" need no special code in the engine. The screen redraws once after each action and reuses the card elements that didn't change.
+When something happens (a card is played or drawn, a turn ends, a guild upgrades), the engine tells every card on both boards. Each card gets its owner as the player, so effects like "Opponent Draws" or "Ally Enters" need no special code in the engine. The screen updates once after each action and keeps the card elements, so cards slide from their old place to the new one.
 
 ## Not in this demo
 
 - The original is played online against other people. The demo is single-player only, against the computer.
 - The computer opponent plays a random playable card each time; it has no strategy.
-- No animations.
 - No customizations of sleeves or boards
 
 ## Credits

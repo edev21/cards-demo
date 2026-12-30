@@ -23,45 +23,32 @@ var decks = [
         Name: "Elves",
         Cards: [
             2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009,
-            2010, 2011, 2012, 2013, 1026, 1002, 1027, 1010, 1069, 1071,
-            1046, 1019, 1033, 1009, 1037, 1006, 1038, 1020, 1003, 1017,
-            1004, 1005, 1024
+            2012, 2013, 1002, 1003, 1004, 1005, 1016, 1023, 1027, 1039,
+            1040, 1064, 2000, 2000
         ]
     },
     {
         Name: "Orcs",
         Cards: [
-            3001, 3002, 3003, 3004, 3005, 3006, 3007, 3008, 3009, 3010,
-            3011, 3012, 3013, 3014, 3015, 1068, 1032, 1002, 1034, 1071,
-            1055, 1064, 1020, 1060, 1045, 1039, 1005, 1036, 1004, 1047,
-            1004, 1005, 1024
+            1002, 1003, 1004, 1005, 1016, 1023, 1027, 2000, 1009, 1010,
+            1048, 1052, 3001, 3002, 3004, 3005, 3006, 3007, 3008, 3009,
+            3010, 3011, 3012, 3013, 3014, 3015
         ]
     },
     {
         Name: "Undead",
         Cards: [
-            1026, 1043, 1044, 1045, 1046, 1047, 4000, 4001, 4003, 4004,
-            4005, 4006, 4007, 4008, 4009, 4010, 1008, 1068, 1005, 1032,
-            1034, 1033, 1027, 1053, 1011, 1041, 1031, 1025, 1006, 1061,
-            1004, 1005, 1024
-        ]
-    },
-    {
-        Name: "Goblin",
-        Cards: [
-            5000, 5001, 5002, 5003, 5004, 5008, 5009, 5010, 5013, 1027,
-            1032, 1005, 1016, 1031, 1034, 1025, 1044, 1011, 1059, 1067,
-            1035, 1008, 1046, 1072, 1047, 1049, 1004, 1010, 1064, 1024,
-            1004, 1005, 1024
+            1002, 1004, 1005, 1016, 1023, 1027, 2000, 2000, 1009, 1010,
+            1008, 4000, 4001, 4003, 4004, 4006, 4007, 4008, 4009, 4010,
+            1026, 1043, 1044, 1045, 1046, 1047
         ]
     },
     {
         Name: "Monster",
         Cards: [
-            2013, 6000, 6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008,
-            6009, 6010, 1026, 1002, 1068, 1000, 1065, 1041, 1062, 1006,
-            1055, 1018, 1009, 1067, 1029, 1072, 1044, 1036, 1022, 1019,
-            1004, 1005, 1024
+            1060, 1002, 1003, 1004, 1005, 1016, 1023, 1027, 1041, 1065,
+            1066, 1067, 2013, 6000, 6001, 6002, 6003, 6004, 6005, 6006,
+            6007, 6008, 6009, 6010, 1013, 2000, 2000, 2000
         ]
     },
     {
@@ -122,12 +109,12 @@ var CardList = [
 		ID: 1003,
 		Type: "Member",
 		Name: "Royal Treasurer",
-		Text: "Enters: Draw 3 cards and opponent gets +10 Fame.",
+		Text: "Enters: Draw 2 cards and opponent gets -10 Fame.",
 		RequiredGuildTier: 5,
 		FamePerTurn: 3,
 		OnPlay: function(CCPlayer) {
-			DrawCards(CCPlayer, 3);
-			AddFame(GetOpponent(CCPlayer), 10);
+			DrawCards(CCPlayer, 2);
+			AddFame(GetOpponent(CCPlayer), -10);
 		}
 	},
 
@@ -172,6 +159,7 @@ var CardList = [
 		ID: 1007,
 		Type: "Member",
 		RequiredGuildTier: 1,
+		GoldPerTurn: 1,
 		Name: "Lucky Piglet",
 		Text: "Enters: +3 Fame.",
 		OnPlay: function(CCPlayer) {
@@ -1837,6 +1825,7 @@ var CardList = [
 		ID: 3010,
 		Type: "Member",
 		RequiredGuildTier: 1,
+		GoldPerTurn: 1,
 		Name: "Rock-Headed Grunt",
 		Text: "<F>Just a rock... in a helmet.",
 		Group: ["Orc"]
@@ -2663,7 +2652,7 @@ function CreateGame(DeckName) {
     ClearSelection();
     DrawCards(CurrentPlayer, 5);
     DrawCards(GetOpponent(CurrentPlayer), 6);
-	Players.forEach(player => player.Hand.push(GetCopyCardByName("Small Tribute")));
+	Players.forEach(player => AddToHand(player, GetCopyCardByName("Small Tribute")));
     StartTurn(CurrentPlayer);
 }
 
@@ -2958,7 +2947,7 @@ function CanPlayCard(CPlayer, Card) {
     if (CurrentPlayer !== CPlayer) return false;
     if (!CPlayer.Hand.includes(Card)) return false;
     if (Card.CanPlay && !Card.Negated && !Card.CanPlay(CPlayer)) return false;
-    if ((Card.RequiredGuildTier ?? 1) > CPlayer.GuildTier) return false;
+    if ((Card.RequiredGuildTier ?? 1) > FindTarget(CPlayer, Card).GuildTier) return false;
     if (!HasRoomOnBoard(CPlayer, Card)) return false;
     if (!CanPlayEffectsLimitation(CPlayer, Card)) return false;
 
